@@ -1,6 +1,6 @@
 # Juego de la Serpiente (Snake) - Lógica de Programación
 
-Proyecto universitario de **Lógica de Programación (1er Semestre)** desarrollado por **Martin Pacheco**. Consiste en la implementación del clásico videojuego *Snake*, aplicando el análisis previo mediante diagramas de Casos de Uso, Diagramas de Flujo y Arquitectura por Capas (MVC).
+Proyecto universitario de **Lógica de Programación (1er Semestre)** desarrollado por **Martin Pacheco**. Consiste en la implementación progresiva del clásico videojuego *Snake*, aplicando el diseño previo mediante diagramas de Casos de Uso, Diagramas de Flujo y Arquitectura por Capas (MVC).
 
 ## Entorno de Desarrollo
 * **Lenguaje:** Python 3.
@@ -10,24 +10,27 @@ Proyecto universitario de **Lógica de Programación (1er Semestre)** desarrolla
 ## Estructura del Repositorio
 * `diagramas/`: Diagramas de funcionalidad (Casos de Uso y Flujo) y Arquitectura por Capas (MVC).
 * `codigo/`:
-  * `avance_paso1.py`: Avance inicial con la creación de la ventana, el tablero, la serpiente inicial de 3 cuadritos y la primera manzana.
-  * `snake_final.py`: Juego completo estructurado bajo las 3 capas del diagrama MVC (Controlador, Modelo y Vista).
+  * `avance_paso1.py`: Avance inicial (Paso 1) con la creación de la ventana, el tablero, la serpiente inicial de 3 cuadritos y la primera manzana estática.
+  * `avance_paso2.py`: Avance actual (Paso 2) con movimiento automático, control de dirección, crecimiento y puntaje en vivo.
 
-## Arquitectura Aplicada (MVC)
-1. **Capa Controlador:** Captura las teclas del jugador (`Lector de Teclas`), bloquea giros prohibidos de 180° y controla el ritmo automático (`Reloj del Juego`).
-2. **Capa Modelo:** Gestiona el movimiento y crecimiento de la serpiente, genera manzanas en espacios libres, revisa choques contra paredes o el propio cuerpo y actualiza el puntaje y estado.
-3. **Capa Vista:** Dibuja los bordes del tablero, la serpiente, las manzanas, el marcador superior y los mensajes de pausa o *Game Over*.
+## Estado Actual del Desarrollo (Avance Paso 2)
+El programa en `codigo/avance_paso2.py` ya implementa las funcionalidades principales bajo las 3 capas del diagrama MVC:
+1. **Capa Controlador:** Captura las flechas del teclado y teclas `W`, `A`, `S`, `D` (`lector_de_teclas`), bloqueando giros prohibidos de 180°, y coordina el avance automático cada 150 ms (`reloj_del_juego`).
+2. **Capa Modelo:** Mueve la serpiente añadiendo una nueva cabeza y conservando o borrando la cola según corresponda, genera manzanas en espacios libres sin caer sobre el cuerpo, suma +10 puntos y detecta choques contra las paredes.
+3. **Capa Vista:** Dibuja los bordes del tablero, la serpiente, la manzana roja, el marcador superior de puntos y el aviso simple de fin del juego.
 
-## Controles del Juego
-* **Moverse:** Flechas del teclado o teclas `W`, `A`, `S`, `D`.
-* **Pausar / Reanudar:** Tecla `P` o `Barra Espaciadora`.
-* **Reiniciar tras perder:** Tecla `R` o `Enter`.
+### Pendiente para la Versión Final
+* Detección de choque contra el propio cuerpo de la serpiente.
+* Teclas de Pausa (`P` / `Espacio`) y Reinicio (`R` / `Enter`).
+* Marcador de récord máximo durante la partida.
+* Velocidad progresiva y manzana especial dorada (+20 puntos).
 
-## Funcionalidades Adicionales
-* **Manzana dorada:** Aparece de forma aleatoria (1 de cada 5 manzanas) y otorga **+20 puntos** en lugar de 10.
-* **Velocidad progresiva:** El ritmo del juego aumenta gradualmente cada vez que la serpiente come una manzana.
-* **Marcador con récord:** Registra la puntuación más alta lograda durante la sesión.
-
+## Cómo ejecutar el avance actual
+1. Abre la carpeta del proyecto en **Visual Studio Code**.
+2. Asegúrate de tener **Python 3** instalado.
+3. Ejecuta en la terminal:
+   ```bash
+   python codigo/avance_paso2.py
 ## Cómo ejecutar el programa
 1. Abre la carpeta del proyecto en **Visual Studio Code**.
 2. Asegúrate de tener **Python 3** instalado.
